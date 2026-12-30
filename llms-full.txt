@@ -1,0 +1,122 @@
+# Sysruna/factscan — Full LLM Context Bundle
+
+
+# === FILE: llms.txt ===
+
+# Sysruna/factscan
+> Provenance-first news & media evidence scanner specification, JSON Schemas (`factscan.evidence_card/0.1`), and KR/US Tier-0/1 source packs. Stage-1 runtime incubates inside Sysruna/siftdex.
+
+## Specifications
+- `schemas/evidence-card.v0.1.schema.json` — Fail-Closed defamation-safe evidence card contract
+- `schemas/source-pack.v0.1.schema.json` — Regional Tier-0 official & Tier-1 wire source pack schema
+- `packs/kr.json`, `packs/us.json` — Initial KR & US Tier-0/Tier-1 source packs
+- Live Stage-1 Incubation Runtime: `Sysruna/siftdex` (`siftdex.factscan`, tools `siftdex_factscan_artifact` / `siftdex_factscan_search`)
+
+
+# === FILE: AGENTS.md ===
+
+# AGENTS.md — Sysruna/factscan
+
+`Sysruna/factscan` (`v0.1.0-spec`, `status: incubating`) defines the contract schemas, Strict Non-Goals, defamation-safe observation taxonomy, and regional Tier-0/Tier-1 source packs for provenance-first evidence collection.
+
+## Stage-1 Execution Path
+Runtime execution is incubated inside [`Sysruna/siftdex`](https://github.com/Sysruna/siftdex) (`siftdex.factscan`), exposed via `siftdex_factscan_artifact`, `siftdex_factscan_search`, and `POST /v1/factscan/scan` — avoiding duplicated SSRF/HTML scraping code before Stage-3 graduation (target reserved port `:8809`).
+
+## Non-Negotiable Safety Invariants
+1. Never emit `isFake` or binary true/false scores. Only emit observable states (`primary_aligned`, `primary_text_divergence`, `single_origin_cluster`, `no_additional_origin_in_window`, `indeterminate_due_to_outage`).
+2. `headline_only` SQLite storage + `<= 120`-char `article_short_span` cap (never persist copyrighted news article bodies).
+3. Fail-Closed outage semantics: `coverage.status == "failed"` -> `indeterminate_due_to_outage`.
+
+
+# === FILE: README.md ===
+
+<p align="center"><img src="assets/banner.svg" alt="Sysruna factscan banner" width="100%"></p>
+
+# Sysruna / factscan
+
+**Provenance-First News & Media Evidence Scanner Specification, Citation-DAG Contracts & Regional Source Packs**
+
+> **Incubation Status (Stage-1 in `Sysruna/siftdex`):** This repository reserves the `Sysruna/factscan` namespace and publishes the canonical JSON Schemas, `packs/{kr,us}.json`, Fail-Closed contracts, and graduation gates. Active Stage-1 execution runs inside [`Sysruna/siftdex`](https://github.com/Sysruna/siftdex) (`siftdex.factscan`) to avoid duplicating SSRF/HTML scraping engines prior to standalone graduation (reserved port `:8809`).
+
+[한국어 README (README.ko.md)](README.ko.md) · [Agent Spec (`llms.txt`)](llms.txt) · [Evidence Schema](schemas/evidence-card.v0.1.schema.json) · [Showcase](https://www.sysruna.com/oss/factscan)
+
+## 7 Strict Non-Goals (Hard Safety Boundaries)
+1. **No binary `isFake` or truth percentage scores** — report observable divergence/clustering only (`primary_text_divergence`, `single_origin_cluster`, `indeterminate_due_to_outage`, etc.).
+2. **No automated media outlet trustworthiness rankings or blacklists.**
+3. **No copyrighted article body persistence** (`headline_only` SQLite storage + `<= 120`-char span limit).
+4. **No local small-LLM (1.5B–3B) factuality adjudication** — rely on deterministic Primary-Source Diff, citation DAG, and C2PA crypto telemetry.
+5. **No pixel-level deepfake hallucination guessing** where C2PA cryptographic provenance is stripped by social platforms (`provenance_likely_stripped_by_platform`).
+6. **No paywall / authentication / `robots.txt` bypass.**
+7. **No premature standalone microservice fork** until Stage-2/3 KPIs pass:
+
+## 3-Stage Graduation Gate
+| Stage | Milestones & KPI Gate | Runtime Location |
+|---|---|---|
+| **Stage 1 (Current)** | Pilot-tested `origin_dag`, `primary_diff`, `c2pa_status`, Fail-Closed `0%` leak | `Sysruna/siftdex` (`siftdex.factscan`) |
+| **Stage 2** | Monthly external agent scans >= 500, F1 >= 0.85, daily corpus ops validated | Standalone opt-in profile |
+| **Stage 3** | Independent `factscan` MCP `:8809` daemon promoted in `Sysruna/ereon` registry | `Sysruna/factscan` (`v1.0.0`) |
+
+<!-- sysruna-ecosystem-v022 -->
+## Sysruna Agent-Native Control Plane (31 Modular Repositories)
+
+Every module in the **[Sysruna](https://github.com/Sysruna)** ecosystem is **100% standalone**, vendor-neutral, licensed under **Apache-2.0**, and shares **byte-pinned `v0.2.2` Draft 2020-12 JSON Schema contracts**, **RFC 9457 Problem Details**, and **stateless MCP `2026-07-28`**. Compose any subset independently or orchestrate **29 registered downstream services** behind [`Sysruna/ereon`](https://github.com/Sysruna/ereon) (`factscan` incubates Stage-1 inside `siftdex`).
+
+- **Identity & Secrets**: [`ufq-id`](https://github.com/Sysruna/ufq-id) · [`safedok`](https://github.com/Sysruna/safedok) · [`sigpass`](https://github.com/Sysruna/sigpass)
+- **Governance, Evaluation, Grants & Discovery**: [`rolemd`](https://github.com/Sysruna/rolemd) · [`vestmd`](https://github.com/Sysruna/vestmd) · [`agentapis`](https://github.com/Sysruna/agentapis) · [`toolskim`](https://github.com/Sysruna/toolskim) · [`gorigate`](https://github.com/Sysruna/gorigate) · [`spanproof`](https://github.com/Sysruna/spanproof) · [`seednow`](https://github.com/Sysruna/seednow) · [`factscan`](https://github.com/Sysruna/factscan)
+- **Memory, Kinship & Routing**: [`memseal`](https://github.com/Sysruna/memseal) · [`wayve`](https://github.com/Sysruna/wayve) · [`fromfive`](https://github.com/Sysruna/fromfive) · [`folkdex`](https://github.com/Sysruna/folkdex)
+- **Execution, Browser, Voice, KVM, Spatial & Alerts**: [`kaged`](https://github.com/Sysruna/kaged) · [`leowser`](https://github.com/Sysruna/leowser) · [`clearsip`](https://github.com/Sysruna/clearsip) · [`knokup`](https://github.com/Sysruna/knokup) · [`brefin`](https://github.com/Sysruna/brefin) · [`cellvane`](https://github.com/Sysruna/cellvane) · [`siftdex`](https://github.com/Sysruna/siftdex) · [`keyhelm`](https://github.com/Sysruna/keyhelm) · [`tiltmo`](https://github.com/Sysruna/tiltmo)
+- **Orchestration, Stage, Intents, Intake & Settlement**: [`ereon`](https://github.com/Sysruna/ereon) · [`syncdok`](https://github.com/Sysruna/syncdok) · [`relaypad`](https://github.com/Sysruna/relaypad) · [`vroker`](https://github.com/Sysruna/vroker) · [`mimeroom`](https://github.com/Sysruna/mimeroom) · [`podtap`](https://github.com/Sysruna/podtap) · [`askbay`](https://github.com/Sysruna/askbay)
+
+Indexes: [Portal (`www.sysruna.com/oss`)](https://www.sysruna.com/oss) · [Org Profile](https://github.com/Sysruna) · [OSS Benchmarks](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md) · [`llms.txt`](https://www.sysruna.com/llms.txt) · [`llms-full.txt`](https://www.sysruna.com/llms-full.txt)
+<!-- /sysruna-ecosystem-v022 -->
+
+
+# === FILE: manifest/sysruna-service.json ===
+
+{
+  "name": "factscan",
+  "service_urn": "urn:x-sysruna:service:factscan:v1",
+  "version": "0.1.0",
+  "contracts_version": "0.2.2",
+  "mcp_protocol_version": "2026-07-28",
+  "status": "incubating",
+  "incubating_in": "Sysruna/siftdex",
+  "reserved_port": 8809,
+  "layer": "discovery",
+  "repository": "https://github.com/Sysruna/factscan",
+  "license": "Apache-2.0",
+  "summary": "Provenance-first news and media evidence scanner specification, citation-DAG contracts, and Tier-0/1 source packs (Stage-1 incubating in Sysruna/siftdex).",
+  "interfaces": [
+    "spec",
+    "mcp"
+  ],
+  "healthPath": "/health",
+  "llmsPath": "/llms.txt",
+  "mcpEndpoint": "/mcp",
+  "authModes": [
+    "bearer",
+    "none"
+  ],
+  "mcpTools": [
+    "siftdex_factscan_artifact",
+    "siftdex_factscan_search"
+  ],
+  "homepage": "https://www.sysruna.com/oss/factscan"
+}
+
+
+# === FILE: server.json ===
+
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.sysruna/factscan",
+  "title": "Sysruna factscan",
+  "description": "Provenance-first news and media evidence scanner specification, citation-DAG contracts, and...",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.sysruna.com/oss/factscan",
+  "repository": {
+    "url": "https://github.com/Sysruna/factscan",
+    "source": "github",
+    "id": "1517826370"
+  }
+}
