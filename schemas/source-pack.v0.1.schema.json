@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sysruna.com/factscan/0.1.0/source-pack.v0.1.schema.json",
+  "title": "FactScan Regional Source Pack (v0.1)",
+  "type": "object",
+  "required": ["pack_id", "version", "jurisdiction", "sources"],
+  "properties": {
+    "pack_id": { "type": "string", "pattern": "^[a-z]{2}(?:-[a-z0-9]+)?$" },
+    "version": { "type": "string" },
+    "jurisdiction": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["domain", "tier", "organization"],
+        "properties": {
+          "domain": { "type": "string", "minLength": 3 },
+          "tier": { "type": "string", "enum": ["tier0_official", "tier1_wire", "tier2_media"] },
+          "organization": { "type": "string" },
+          "language": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

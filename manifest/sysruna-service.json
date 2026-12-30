@@ -1,0 +1,30 @@
+{
+  "name": "factscan",
+  "service_urn": "urn:x-sysruna:service:factscan:v1",
+  "version": "0.1.0",
+  "contracts_version": "0.2.2",
+  "mcp_protocol_version": "2026-07-28",
+  "status": "incubating",
+  "incubating_in": "Sysruna/siftdex",
+  "reserved_port": 8809,
+  "layer": "discovery",
+  "repository": "https://github.com/Sysruna/factscan",
+  "license": "Apache-2.0",
+  "summary": "Provenance-first news and media evidence scanner specification, citation-DAG contracts, and Tier-0/1 source packs (Stage-1 incubating in Sysruna/siftdex).",
+  "interfaces": [
+    "spec",
+    "mcp"
+  ],
+  "healthPath": "/health",
+  "llmsPath": "/llms.txt",
+  "mcpEndpoint": "/mcp",
+  "authModes": [
+    "bearer",
+    "none"
+  ],
+  "mcpTools": [
+    "siftdex_factscan_artifact",
+    "siftdex_factscan_search"
+  ],
+  "homepage": "https://www.sysruna.com/oss/factscan"
+}

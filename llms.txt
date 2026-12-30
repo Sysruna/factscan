@@ -1,0 +1,8 @@
+# Sysruna/factscan
+> Provenance-first news & media evidence scanner specification, JSON Schemas (`factscan.evidence_card/0.1`), and KR/US Tier-0/1 source packs. Stage-1 runtime incubates inside Sysruna/siftdex.
+
+## Specifications
+- `schemas/evidence-card.v0.1.schema.json` — Fail-Closed defamation-safe evidence card contract
+- `schemas/source-pack.v0.1.schema.json` — Regional Tier-0 official & Tier-1 wire source pack schema
+- `packs/kr.json`, `packs/us.json` — Initial KR & US Tier-0/Tier-1 source packs
+- Live Stage-1 Incubation Runtime: `Sysruna/siftdex` (`siftdex.factscan`, tools `siftdex_factscan_artifact` / `siftdex_factscan_search`)
